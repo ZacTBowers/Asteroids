@@ -41,6 +41,8 @@ def main():
     shots = pygame.sprite.Group()
     Shot.containers = (shots, updatable, drawable)
 
+    field = AsteroidField()
+
 
     while True:
         for event in pygame.event.get():
@@ -53,7 +55,7 @@ def main():
             for shot in shots:
                 if shot.collision(asteroid):
                     shot.kill()
-                    asteroid.kill()
+                    asteroid.split(field)
         screen.fill("black")
         for thing in drawable:
             thing.draw(screen)
