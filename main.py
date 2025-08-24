@@ -50,11 +50,15 @@ def main():
         for asteroid in asteroids:
             if player.collision(asteroid):
                 sys.exit("Game over!")
+            for shot in shots:
+                if shot.collision(asteroid):
+                    shot.kill()
+                    asteroid.kill()
         screen.fill("black")
         for thing in drawable:
             thing.draw(screen)
         pygame.display.flip()
-        dt = clock.tick(60) / 1000
+        dt = clock.tick(60) / 1000 
 
 if __name__ == "__main__":
     main()
